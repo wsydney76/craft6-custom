@@ -1,5 +1,6 @@
 @php
     use Illuminate\Pagination\Paginator;
+    use function CraftCms\Cms\t;
     /** @var Paginator $paginator */
 @endphp
 
@@ -10,9 +11,14 @@
                 <flux:button
                     variant="filled"
                     wire:click="previousPage()"
+                    :loading="false"
                     icon="chevron-double-left"
                 >
-                    {{ \CraftCms\Cms\t('Previous', category: 'site') }}
+                    {{ t('Previous', category: 'site') }}
+                </flux:button>
+            @else
+                <flux:button variant="filled" icon="chevron-double-left" disabled>
+                    {{ t('Previous', category: 'site') }}
                 </flux:button>
             @endif
         </div>
@@ -21,9 +27,14 @@
                 <flux:button
                     variant="filled"
                     wire:click="nextPage()"
+                    :loading="false"
                     icon:trailing="chevron-double-right"
                 >
-                    {{ \CraftCms\Cms\t('Next', category: 'site') }}
+                    {{ t('Next', category: 'site') }}
+                </flux:button>
+            @else
+                <flux:button variant="filled" icon:trailing="chevron-double-right" disabled>
+                    {{ t('Next', category: 'site') }}
                 </flux:button>
             @endif
         </div>

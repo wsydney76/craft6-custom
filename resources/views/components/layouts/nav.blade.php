@@ -1,8 +1,10 @@
-@props([]) {{-- We need an empty props here, so that a call from Twig via blade() does not fail  --}}
+@props([])
+{{-- We need an empty props here, so that a call from Twig via blade() does not fail --}}
 
 <?php
 
 use App\Data\NavigationData;
+use function CraftCms\Cms\t;
 
 $nav = NavigationData::getNavItems();
 ?>
@@ -21,12 +23,14 @@ $nav = NavigationData::getNavItems();
             <flux:navbar class="max-md:hidden">
                 @foreach ($nav['links'] as $link)
                     <flux:navbar.item
+                        :accent="false"
                         :id="$link['key'] ?? null"
                         :badge="$link['badge']"
+                        :icon="$link['icon'] ?? null"
                         :current="$link['current']"
                         href="{{ $link['url'] }}"
                     >
-                        {{ \CraftCms\Cms\t($link['label'], category: 'site') }}
+                        {{ t($link['label'], category: 'site') }}
                     </flux:navbar.item>
                 @endforeach
             </flux:navbar>
@@ -49,10 +53,11 @@ $nav = NavigationData::getNavItems();
         @foreach ($nav['links'] as $link)
             <flux:sidebar.item
                 :badge="$link['badge']"
+                :icon="$link['icon'] ?? null"
                 :current="$link['current']"
                 href="{{ $link['url'] }}"
             >
-                {{ \CraftCms\Cms\t($link['label'], category: 'site') }}
+                {{ t($link['label'], category: 'site') }}
             </flux:sidebar.item>
         @endforeach
     </flux:sidebar>

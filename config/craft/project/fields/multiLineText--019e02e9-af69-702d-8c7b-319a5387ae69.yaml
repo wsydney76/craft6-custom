@@ -10,6 +10,8 @@ settings:
   multiline: true
   placeholder: null
   uiMode: normal
+tip: null
 translationKeyFormat: null
 translationMethod: language
 type: CraftCms\Cms\Field\PlainText
+warning: null

@@ -4,6 +4,7 @@ description: null
 fieldLayouts:
   010b9e31-33ca-4007-851d-20ea441e2aeb:
     cardThumbAlignment: end
+    cardThumbStyle: normal
     cardView:
       - 'layoutElement:98a3a042-78be-4a0e-8549-6be76cdd4b16'
     tabs:
@@ -26,10 +27,11 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
+        icon: null
         name: Content
+        type: content
         uid: b47ec026-2c56-498b-96c5-23d706413c14
         userCondition: null
-    thumbFieldKey: null
 handle: text
 hasTitleField: false
 icon: paragraph
@@ -43,4 +45,4 @@ slugTranslationMethod: site
 titleFormat: null
 titleTranslationKeyFormat: null
 titleTranslationMethod: site
-uiLabelFormat: '{title}'
+uiLabelFormat: "{{ object.text ? object.text|truncate(100) : 'n/a' }}"

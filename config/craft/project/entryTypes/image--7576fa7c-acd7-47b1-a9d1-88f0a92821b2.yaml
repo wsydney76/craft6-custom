@@ -4,6 +4,7 @@ description: null
 fieldLayouts:
   ab178db8-8ef1-4bd1-9dce-e2b791f3c986:
     cardThumbAlignment: start
+    cardThumbStyle: normal
     cardView:
       - 'layoutElement:32c47d38-eea2-4eb7-a920-78d570bb1b70'
     tabs:
@@ -43,10 +44,13 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
+        icon: null
         name: Content
+        type: content
         uid: 88984385-74fa-4c43-a8c6-de85b3efbb9c
         userCondition: null
-    thumbFieldKey: 'layoutElement:6af484d0-06c8-434f-956c-81ab62ce40e5'
+    thumbSources:
+      - 'layoutElement:6af484d0-06c8-434f-956c-81ab62ce40e5'
 handle: image
 hasTitleField: false
 icon: image-landscape
@@ -60,4 +64,4 @@ slugTranslationMethod: site
 titleFormat: null
 titleTranslationKeyFormat: null
 titleTranslationMethod: site
-uiLabelFormat: '{title}'
+uiLabelFormat: '{caption}'
