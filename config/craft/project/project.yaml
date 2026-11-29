@@ -39,7 +39,7 @@ cpNav:
         label: Articles
       nav-content-entries-source-section_3acd0de69b-34b4-4a90-8c48-6a3daa624aa0: # Article Index
         label: 'Article Listing'
-dateModified: 1795950721
+dateModified: 1795954087
 elementSources:
   CraftCms\Cms\Entry\Elements\Entry:
     - defaultSort:
@@ -137,6 +137,10 @@ elementSources:
         - status
         - link
       type: native
+email:
+  fromEmail: $MAIL_FROM_ADDRESS
+  fromName: $MAIL_FROM_NAME
+  mailer: $MAIL_MAILER
 mcp:
   publicAllowDrafts: false
   publicAllowInactive: false

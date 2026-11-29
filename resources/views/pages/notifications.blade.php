@@ -69,10 +69,12 @@ new class extends Component {
 ?>
 
 <div class="space-y-4">
-    <flux:radio.group wire:model.live="show" :label="t('Select notifications', category: 'site')" variant="segmented">
-        <flux:radio icon="inbox" value="all" :label="t('All', category: 'site')" />
-        <flux:radio icon="envelope" value="unread" :label="t('Unread', category: 'site')" />
-        <flux:radio icon="envelope-open" value="read" :label="t('Read', category: 'site')" />
+    <flux:radio.group
+        wire:model.live="show" label="{{ t('Select notifications', category: 'site') }}"
+        variant="segmented">
+        <flux:radio icon="inbox" value="all" label="{{ t('All', category: 'site') }}" />
+        <flux:radio icon="envelope" value="unread" label="{{ t('Unread', category: 'site') }}" />
+        <flux:radio icon="envelope-open" value="read" label="{{ t('Read', category: 'site') }}" />
     </flux:radio.group>
 
     @forelse ($this->notifications as $notification)

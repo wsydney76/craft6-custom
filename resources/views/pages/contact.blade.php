@@ -25,12 +25,18 @@ new class extends Component {
 
     protected function messages(): array
     {
-        $minimumLengthMessage = t('Please enter a message that is at least 10 characters long.', category: 'site');
+        $minimumLengthMessage = t(
+            'Please enter a message that is at least 10 characters long.',
+            category: 'site',
+        );
 
         return [
             'message.required' => $minimumLengthMessage,
             'message.min' => $minimumLengthMessage,
-            'message.max' => t('Please keep your message to a maximum of 5000 characters.', category: 'site'),
+            'message.max' => t(
+                'Please keep your message to a maximum of 5000 characters.',
+                category: 'site',
+            ),
         ];
     }
 
@@ -44,7 +50,6 @@ new class extends Component {
 
     public function send(): void
     {
-
         $this->normalizeValues();
         $this->validate();
 
@@ -52,16 +57,18 @@ new class extends Component {
         $this->state = '';
 
         // There is only one user in Craft Solo...
-        $user = User::find()->first();
+        $users = User::find()
+            ->admin()
+            ->get();
         $data = ContactDTO::make($this->name, $this->email, $this->message);
 
-        // We do not use queued notifications with retries in this demo, so we have to do error handling here.
+        // Do error handling here, in case notifications are not queued.
         try {
             // Custom notification
-            $user->notify(new ContactNotification($data));
+            Notification::send($users, new ContactNotification($data));
 
             // Example of sending a notification to the Craft Control Panel user
-            Notification::send($user, new CpContactNotification($data));
+            Notification::send($users, new CpContactNotification($data));
         } catch (\Throwable $e) {
             report($e);
             $this->state = 'error';
