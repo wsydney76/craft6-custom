@@ -39,7 +39,7 @@ cpNav:
         label: Articles
       nav-content-entries-source-section_3acd0de69b-34b4-4a90-8c48-6a3daa624aa0: # Article Index
         label: 'Article Listing'
-dateModified: 1795961729
+dateModified: 1796045952
 elementSources:
   CraftCms\Cms\Entry\Elements\Entry:
     - defaultSort:
@@ -186,7 +186,7 @@ system:
   edition: solo
   name: $APP_NAME
   retryDuration: null
-  schemaVersion: 6.0.0.44
+  schemaVersion: 6.0.0.45
   timeZone: $TZ
 users:
   allowPublicRegistration: false
