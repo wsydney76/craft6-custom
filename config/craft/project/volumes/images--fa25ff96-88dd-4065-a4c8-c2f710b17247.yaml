@@ -4,6 +4,7 @@ disk: public
 fieldLayouts:
   3e427445-0c10-4117-a32d-b82b3272ce1d:
     cardThumbAlignment: end
+    cardThumbStyle: cover
     cardView:
       - imageSize
     tabs:
@@ -66,7 +67,6 @@ fieldLayouts:
         type: content
         uid: 0cd34862-dc87-4511-b6fa-61ca16dda18f
         userCondition: null
-    thumbFieldKey: null
 handle: images
 hasUrls: true
 name: Images
