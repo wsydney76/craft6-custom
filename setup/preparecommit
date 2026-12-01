@@ -2,5 +2,6 @@
 
 # ddev artisan notifications:delete-all --force
 ddev artisan craft:gc
+ddev artisan setup:preparecommit
 ddev snapshot --cleanup
 ddev snapshot --name seed

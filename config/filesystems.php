@@ -43,12 +43,6 @@ return [
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
-            'asset_transformer' => [
-                'driver' => 'craft',
-                // 'output_disk' => 'transforms',
-                'has_urls' => true,
-                'generate_transforms_before_page_load' => true,
-            ],
         ],
 
         'trashed-assets' => [

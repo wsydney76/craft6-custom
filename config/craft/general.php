@@ -26,7 +26,7 @@ return GeneralConfig::create()
 
     ->security(SecurityConfig::create()->preventUserEnumeration())
 
-    ->routing(RoutingConfig::create()->loginPath(null))
+    ->routing(RoutingConfig::create()->loginPath(false))
 
     ->aliases([
         '@webroot' => public_path(),

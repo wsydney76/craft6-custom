@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use CraftCms\Cms\User\Elements\User;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
