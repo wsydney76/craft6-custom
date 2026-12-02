@@ -17,7 +17,7 @@ class PrepareCommit extends Command
     public function handle(): int
     {
         if (!$this->option('force') && !confirm('Delete all agent conversations and messages?')) {
-            $this->info('Aborted.');
+            $this->components->error('Aborted.');
 
             return self::FAILURE;
         }
@@ -30,14 +30,14 @@ class PrepareCommit extends Command
         $this->info('Truncated agent conversations and messages.');
 
         if (!$this->option('force') && !confirm('Delete CP notifications?')) {
-            $this->info('Aborted.');
+            $this->components->error('Aborted.');
 
             return self::FAILURE;
         }
 
         DatabaseNotification::query()->where('type', 'craft-cp')->delete();
 
-        $this->info('Deleted CP notifications.');
+        $this->components->info('Deleted CP notifications.');
 
         return self::SUCCESS;
     }

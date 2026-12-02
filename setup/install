@@ -17,6 +17,7 @@ ddev npm install &&
 ddev npm run build &&
 echo Set password for admin user:
 ddev artisan craft:users:set-password admin
+ddev artisan setup:ai
 echo Restarting ddev project...
 ddev restart &&
 ddev describe &&
