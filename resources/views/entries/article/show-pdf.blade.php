@@ -2,7 +2,7 @@
 <html>
     <head></head>
     <body>
-        <p>{{ \CraftCms\Cms\t('This document is completely unstyled.', category: 'site') }}</p>
+        <p>{{ t('This document is completely unstyled.') }}</p>
 
         <x-layouts.featured-image :image="$entry->image->first()" />
 

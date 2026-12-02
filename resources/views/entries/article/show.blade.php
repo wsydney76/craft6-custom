@@ -19,19 +19,19 @@
         <x-blocks :blocks="$entry->contentBuilder->collect()" />
 
         <div class="not-prose my-8">
-            <flux:button variant="filled" size="xs" href="?format=pdf">{{ \CraftCms\Cms\t('Download PDF', category: 'site') }}</flux:button>
-            <flux:button variant="filled" size="xs" href="?format=json">{{ \CraftCms\Cms\t('Download JSON', category: 'site') }}</flux:button>
+            <flux:button variant="filled" size="xs" href="?format=pdf">{{ t('Download PDF') }}</flux:button>
+            <flux:button variant="filled" size="xs" href="?format=json">{{ t('Download JSON') }}</flux:button>
             <flux:button variant="filled" size="xs" href="?format=twig">
-                {{ \CraftCms\Cms\t('Render with Twig', category: 'site') }}
+                {{ t('Render with Twig') }}
             </flux:button>
             @can('save', $entry)
                 <flux:button variant="filled" size="xs" href="?format=livewire">
-                    {{ \CraftCms\Cms\t('Edit with Livewire', category: 'site') }}
+                    {{ t('Edit with Livewire') }}
                 </flux:button>
             @endcan
         </div>
 
-        <x-latest-articles :heading="\CraftCms\Cms\t('More Latest Articles', category: 'site')" :exclude="$entry" />
+        <x-latest-articles :heading="t('More Latest Articles')" :exclude="$entry" />
     </x-prose>
 
     @if ($prev || $next)

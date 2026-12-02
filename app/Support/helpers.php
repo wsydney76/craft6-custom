@@ -3,9 +3,13 @@
 use spacecatninja\imagerx\variables\ImagerVariable;
 use CraftCms\Cms\Support\Facades\Plugins;
 
-function t(string $message, array $params = []): string
-{
-    return \CraftCms\Cms\t($message, $params, 'site');
+function t(
+    string|Stringable|null $id,
+    array $parameters = [],
+    ?string $category = 'site',
+    ?string $locale = null,
+): string {
+    return \CraftCms\Cms\t($id, $parameters, $category, $locale);
 }
 
 /*if (!function_exists('imagerx')) {

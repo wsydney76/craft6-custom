@@ -1,6 +1,6 @@
-<x-layouts::app :title="\CraftCms\Cms\t('404 - Page Not Found', category: 'site')">
+<x-layouts::app :title="t('404 - Page Not Found')">
     <x-prose>
-        <p>{{ \CraftCms\Cms\t('Sorry, the page you are looking for could not be found.', category: 'site') }}</p>
-        <p><a href="{{ url('/') }}">{{ \CraftCms\Cms\t('Return to Home', category: 'site') }}</a></p>
+        <p>{{ t('Sorry, the page you are looking for could not be found.') }}</p>
+        <p><a href="{{ url('/') }}">{{ t('Return to Home') }}</a></p>
     </x-prose>
 </x-layouts::app>

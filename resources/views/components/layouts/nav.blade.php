@@ -4,7 +4,6 @@
 <?php
 
 use App\Data\NavigationData;
-use function CraftCms\Cms\t;
 
 $nav = NavigationData::getNavItems();
 ?>
@@ -30,7 +29,7 @@ $nav = NavigationData::getNavItems();
                         :current="$link['current']"
                         href="{{ $link['url'] }}"
                     >
-                        {{ t($link['label'], category: 'site') }}
+                        {{ t($link['label']) }}
                     </flux:navbar.item>
                 @endforeach
             </flux:navbar>
@@ -57,7 +56,7 @@ $nav = NavigationData::getNavItems();
                 :current="$link['current']"
                 href="{{ $link['url'] }}"
             >
-                {{ t($link['label'], category: 'site') }}
+                {{ t($link['label']) }}
             </flux:sidebar.item>
         @endforeach
     </flux:sidebar>

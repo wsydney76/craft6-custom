@@ -19,13 +19,13 @@
 
     <div class="not-prose my-8">
         <flux:button variant="filled" size="xs" href="?format=pdf&page={{ request('page', 1) }}">
-            {{ \CraftCms\Cms\t('Download PDF', category: 'site') }}
+            {{ t('Download PDF') }}
         </flux:button>
         <flux:button variant="filled" size="xs" href="?format=json&page={{ request('page', 1) }}">
-            {{ \CraftCms\Cms\t('Download JSON', category: 'site') }}
+            {{ t('Download JSON') }}
         </flux:button>
         <flux:button variant="filled" size="xs" href="?format=twig&page={{ request('page', 1) }}">
-            {{ \CraftCms\Cms\t('Render with Twig', category: 'site') }}
+            {{ t('Render with Twig') }}
         </flux:button>
     </div>
 

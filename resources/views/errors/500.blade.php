@@ -1,8 +1,8 @@
-<x-layouts::app :title="\CraftCms\Cms\t('500 - Server Error', category: 'site')">
+<x-layouts::app :title="t('500 - Server Error')">
     <x-prose>
-        <p>{{ \CraftCms\Cms\t('Sorry, an unexpected error occurred.', category: 'site') }}</p>
+        <p>{{ t('Sorry, an unexpected error occurred.') }}</p>
         <p>
-            <a href="{{ url('/') }}">{{ \CraftCms\Cms\t('Return to Home', category: 'site') }}</a>
+            <a href="{{ url('/') }}">{{ t('Return to Home') }}</a>
         </p>
     </x-prose>
 </x-layouts::app>

@@ -8,8 +8,7 @@
 
 @props([
     'article',
-    'heading' => \CraftCms\Cms\t('Featured Article',
-    category:'site'),
+    'heading' => t('Featured Article'),
 ])
 
 @if ($article)

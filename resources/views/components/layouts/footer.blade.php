@@ -9,7 +9,7 @@
     <div>
         {{ $copyright }}
         <br />
-        {{ \CraftCms\Cms\t('All rights reserved', category: 'site') }}
+        {{ t('All rights reserved') }}
     </div>
     <div class="flex justify-center">
         @if ($currentElement)
@@ -18,7 +18,7 @@
                     variant="ghost"
                     size="xs"
                     icon="pencil-square"
-                    :tooltip="\CraftCms\Cms\t('Edit this element', category: 'site')"
+                    :tooltip="t('Edit this element')"
                     href="{{ $currentElement->cpEditUrl }}"
                 ></flux:button>
             @endcan
@@ -30,13 +30,13 @@
                 size="xs"
                 href="{{ route('login', ['redirect' => request()->fullUrl()]) }}"
             >
-                {{ \CraftCms\Cms\t('Login', category: 'site') }}
+                {{ t('Login') }}
             </flux:button>
         @endguest
     </div>
     <div class="text-right">
         @if ($articleOfTheDay)
-            {{ \CraftCms\Cms\t('Article of the day:', category: 'site') }}
+            {{ t('Article of the day:') }}
             <br />
             <a href="{{ $articleOfTheDay->url }}">
                 {{ $articleOfTheDay->title }}
