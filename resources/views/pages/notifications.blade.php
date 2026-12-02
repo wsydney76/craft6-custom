@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Notifications\DatabaseNotification;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Renderless;
@@ -12,16 +13,20 @@ use Livewire\WithPagination;
 
 use function CraftCms\Cms\t;
 
-new #[Title('Notifications')]
-class extends Component {
+new class extends Component {
     use WithPagination;
+
+    public function render(): View
+    {
+        return $this->view()->title(t('Notifications', category: 'site'));
+    }
 
     #[Url(keep: true)]
     #[Validate('in:all,unread,read')]
-    public string $show = 'unread'; // Options: all, unread, read
+    public string $show = 'unread';
 
     #[Computed]
-    public function notifications()
+    public function notifications(): LengthAwarePaginator
     {
         $this->validate();
 
