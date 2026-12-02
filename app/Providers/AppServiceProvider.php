@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // require_once app_path('Support/helpers.php');
+        //
     }
 
     /**
@@ -33,6 +33,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(Request $request): void
     {
+        require_once app_path('Support/helpers.php');
+
         View::composer(
             ['components.partials.article-of-the-day', 'components.layouts.footer'],
             ArticleOfTheDayComposer::class,

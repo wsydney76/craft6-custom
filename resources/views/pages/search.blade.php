@@ -2,13 +2,12 @@
 
 use CraftCms\Cms\Entry\Elements\Entry;
 use CraftCms\Cms\Route\CurrentElement;
+use Illuminate\View\View;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\Attributes\Url;
 use Livewire\WithPagination;
-
-use function CraftCms\Cms\t;
 
 /**
  * A Livewire example full-page component that provides a search interface for Craft entries.
@@ -32,7 +31,7 @@ new class extends Component {
     protected function messages(): array
     {
         return [
-            'search.not_regex' => t('The "OR" operator must be uppercase.', category: 'site'),
+            'search.not_regex' => t('The "OR" operator must be uppercase.'),
         ];
     }
 
@@ -76,9 +75,9 @@ new class extends Component {
                 and handle validation errors using Laravel's standard validation approach.
             --}}
             <flux:input
-                :label="t('Search for:', category: 'site')"
+                :label="t('Search for:')"
                 type="search"
-                :placeholder="t('Enter search term...', category: 'site')"
+                :placeholder="t('Enter search term...')"
                 icon="magnifying-glass"
                 wire:model.live.debounce.250ms="search"
             />
@@ -91,7 +90,7 @@ new class extends Component {
                         </a>
                     </li>
                 @empty
-                    <li>{{ t('No entries found.', category: 'site') }}</li>
+                    <li>{{ t('No entries found.') }}</li>
                 @endforelse
             </ul>
 

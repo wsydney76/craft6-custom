@@ -3,7 +3,12 @@
 use spacecatninja\imagerx\variables\ImagerVariable;
 use CraftCms\Cms\Support\Facades\Plugins;
 
-if (!function_exists('imagerx')) {
+function t(string $message, array $params = []): string
+{
+    return \CraftCms\Cms\t($message, $params, 'site');
+}
+
+/*if (!function_exists('imagerx')) {
     function imagerx(): ImagerVariable
     {
         static $imager = null;
@@ -21,4 +26,4 @@ if (!function_exists('srcset')) {
     {
         return Plugins::getPlugin('imager-x')->imagerx->srcset($images, $descriptor);
     }
-}
+}*/

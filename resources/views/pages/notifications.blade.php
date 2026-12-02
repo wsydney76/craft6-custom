@@ -16,15 +16,7 @@ new class extends Component {
 
     public function render(): View
     {
-        return $this->view()
-            ->title($this->translate('Notifications'))
-            ->with(
-                't',
-                fn (string $message, array $params = []): string => $this->translate(
-                    $message,
-                    $params,
-                ),
-            );
+        return $this->view()->title(t('Notifications'));
     }
 
     #[Url(keep: true)]
@@ -73,23 +65,18 @@ new class extends Component {
     {
         $this->resetPage();
     }
-
-    private function translate(string $message, array $params = []): string
-    {
-        return CraftCms\Cms\t($message, $params, 'site');
-    }
 };
 ?>
 
 <div class="space-y-4">
     <flux:radio.group
         wire:model.live="show"
-        label="{{ $t('Select notifications') }}"
+        label="{{ t('Select notifications') }}"
         variant="segmented"
     >
-        <flux:radio icon="inbox" value="all" label="{{ $t('All') }}" />
-        <flux:radio icon="envelope" value="unread" label="{{ $t('Unread') }}" />
-        <flux:radio icon="envelope-open" value="read" label="{{ $t('Read') }}" />
+        <flux:radio icon="inbox" value="all" label="{{ t('All') }}" />
+        <flux:radio icon="envelope" value="unread" label="{{ t('Unread') }}" />
+        <flux:radio icon="envelope-open" value="read" label="{{ t('Read') }}" />
     </flux:radio.group>
 
     @forelse ($this->notifications as $notification)
@@ -98,11 +85,11 @@ new class extends Component {
             class="flex justify-between gap-4"
         >
             <div>
-                {{ $t('Date:') }} {{ $notification->created_at->isoFormat('lll') }}
+                {{ t('Date:') }} {{ $notification->created_at->isoFormat('lll') }}
                 <br />
-                {{ $t('Name:') }} {{ $notification->data['name'] }}
+                {{ t('Name:') }} {{ $notification->data['name'] }}
                 <br />
-                {{ $t('Email:') }} {{ $notification->data['email'] }}
+                {{ t('Email:') }} {{ $notification->data['email'] }}
                 <br />
                 <br />
                 <x-nl2br :text="$notification->data['message']" />
@@ -117,7 +104,7 @@ new class extends Component {
                         icon="envelope"
                         size="xs"
                     >
-                        {{ $t('Mark as unread') }}
+                        {{ t('Mark as unread') }}
                     </flux:button>
                 @else
                     <flux:button
@@ -127,7 +114,7 @@ new class extends Component {
                         icon="envelope-open"
                         size="xs"
                     >
-                        {{ $t('Mark as read') }}
+                        {{ t('Mark as read') }}
                     </flux:button>
                 @endif
 
@@ -137,14 +124,14 @@ new class extends Component {
                     color="red"
                     icon="trash"
                     size="xs"
-                    wire:confirm="{{ $t('Are you sure you want to delete this notification?') }}"
+                    wire:confirm="{{ t('Are you sure you want to delete this notification?') }}"
                 >
-                    {{ $t('Delete') }}
+                    {{ t('Delete') }}
                 </flux:button>
             </div>
         </flux:card>
     @empty
-        <p>{{ $t('No notifications found.') }}</p>
+        <p>{{ t('No notifications found.') }}</p>
     @endforelse
 
     {{ $this->notifications->links() }}

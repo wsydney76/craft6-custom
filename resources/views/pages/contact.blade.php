@@ -6,10 +6,9 @@ use App\Notifications\CpContactNotification;
 use CraftCms\Cms\Entry\Elements\Entry;
 use CraftCms\Cms\Route\CurrentElement;
 use CraftCms\Cms\User\Elements\User;
+use Illuminate\View\View;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
-
-use function CraftCms\Cms\t;
 
 new class extends Component {
     #[Validate('string|required|min:3|max:255')]
@@ -25,26 +24,20 @@ new class extends Component {
 
     protected function messages(): array
     {
-        $minimumLengthMessage = t(
-            'Please enter a message that is at least 10 characters long.',
-            category: 'site',
-        );
+        $minimumLengthMessage = t('Please enter a message that is at least 10 characters long.');
 
         return [
             'message.required' => $minimumLengthMessage,
             'message.min' => $minimumLengthMessage,
-            'message.max' => t(
-                'Please keep your message to a maximum of 5000 characters.',
-                category: 'site',
-            ),
+            'message.max' => t('Please keep your message to a maximum of 5000 characters.'),
         ];
     }
 
     protected function validationAttributes(): array
     {
         return [
-            'name' => t('Your name', category: 'site'),
-            'email' => t('Your E-Mail', category: 'site'),
+            'name' => t('Your name'),
+            'email' => t('Your E-Mail'),
         ];
     }
 
@@ -108,8 +101,8 @@ new class extends Component {
         @if ($state === 'success')
             <x-partials.callout
                 wire:transition
-                :heading="t('Thank you, {name}!', ['name' => $name], category: 'site')"
-                :text="t('Your message has been sent. We’ll get back to you as soon as possible.', category: 'site')"
+                :heading="t('Thank you, {name}!', ['name' => $name])"
+                :text="t('Your message has been sent. We’ll get back to you as soon as possible.')"
             />
         @endif
 
@@ -117,8 +110,8 @@ new class extends Component {
             <x-partials.callout
                 wire:transition
                 variant="danger"
-                :heading="t('Sorry, {name}.', ['name' => $name], category: 'site')"
-                :text="t('Unfortunately, your message couldn’t be sent. Please try again later.', category: 'site')"
+                :heading="t('Sorry, {name}.', ['name' => $name])"
+                :text="t('Unfortunately, your message couldn’t be sent. Please try again later.')"
             />
         @endif
 
@@ -126,37 +119,37 @@ new class extends Component {
             <x-partials.callout
                 wire:transition
                 variant="danger"
-                :text="t('Please correct the highlighted errors and try again.', category: 'site')"
+                :text="t('Please correct the highlighted errors and try again.')"
             />
         @endif
 
         @if ($state !== 'success')
             <div wire:transition class="space-y-4">
                 <flux:input
-                    :label="t('Your name', category: 'site')"
+                    :label="t('Your name')"
                     wire:model="name"
-                    :placeholder="t('Jane Doe', category: 'site')"
+                    :placeholder="t('Jane Doe')"
                 />
 
                 <flux:input
-                    :label="t('Your E-Mail', category: 'site')"
+                    :label="t('Your E-Mail')"
                     wire:model="email"
-                    :placeholder="t('jane.doe@example.com', category: 'site')"
+                    :placeholder="t('jane.doe@example.com')"
                 />
 
                 <flux:textarea
-                    :label="t('Your message', category: 'site')"
+                    :label="t('Your message')"
                     rows="5"
                     wire:model="message"
-                    :placeholder="t('Your message...', category: 'site')"
+                    :placeholder="t('Your message...')"
                 />
 
                 <div class="mt-8 flex items-center justify-between">
                     <flux:button wire:click="clear" icon="arrow-path" variant="filled">
-                        {{ t('Reset', category: 'site') }}
+                        {{ t('Reset') }}
                     </flux:button>
                     <flux:button wire:click="send" icon="paper-airplane" variant="primary">
-                        {{ t('Send message', category: 'site') }}
+                        {{ t('Send message') }}
                     </flux:button>
                 </div>
             </div>
@@ -167,7 +160,7 @@ new class extends Component {
                     icon="pencil-square"
                     variant="primary"
                 >
-                    {{ t('New message', category: 'site') }}
+                    {{ t('New message') }}
                 </flux:button>
             </div>
         @endif
