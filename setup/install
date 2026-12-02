@@ -13,12 +13,12 @@ ddev composer install &&
 ddev artisan key:generate --ansi &&
 # ddev artisan craft:install  --username=admin --password=craft6-custom --email=admin@example.com --siteName=Default --siteUrl='$APP_URL' --language=en-US --timezone='$TZ' &&
 ddev artisan storage:link &&
+echo Running npm install and build
 ddev npm install &&
 ddev npm run build &&
 echo Set password for admin user:
 ddev artisan craft:users:set-password admin
 ddev artisan setup:ai
-echo Restarting ddev project...
 ddev restart &&
 ddev describe &&
 ddev artisan entries:generate-missing-image-transforms

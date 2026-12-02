@@ -3,39 +3,35 @@
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Renderless;
+use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 use function CraftCms\Cms\t;
 
-new class extends Component {
+new #[Title('Notifications')]
+class extends Component {
     use WithPagination;
 
+    #[Url(keep: true)]
+    #[Validate('in:all,unread,read')]
     public string $show = 'unread'; // Options: all, unread, read
-
-    public function render(): View
-    {
-        return $this->view()->title(t('Notifications', category: 'site'));
-    }
 
     #[Computed]
     public function notifications()
     {
-        $notifications = auth()
-            ->user()
+        $this->validate();
+
+        return auth()->user()
             ->notifications()
             ->where('type', 'contact-notification')
-            ->latest();
-
-        if ($this->show === 'unread') {
-            $notifications->unread();
-        }
-
-        if ($this->show === 'read') {
-            $notifications->read();
-        }
-
-        return $notifications->paginate(12);
+            ->when($this->show === 'unread', fn($q) => $q->unread())
+            ->when($this->show === 'read', fn($q) => $q->read())
+            ->latest()
+            ->paginate(12);
     }
 
     public function markAsRead(DatabaseNotification $notification): void
