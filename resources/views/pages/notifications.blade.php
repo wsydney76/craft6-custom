@@ -11,14 +11,20 @@ use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-use function CraftCms\Cms\t;
-
 new class extends Component {
     use WithPagination;
 
     public function render(): View
     {
-        return $this->view()->title(t('Notifications', category: 'site'));
+        return $this->view()
+            ->title($this->translate('Notifications'))
+            ->with(
+                't',
+                fn (string $message, array $params = []): string => $this->translate(
+                    $message,
+                    $params,
+                ),
+            );
     }
 
     #[Url(keep: true)]
@@ -30,11 +36,12 @@ new class extends Component {
     {
         $this->validate();
 
-        return auth()->user()
+        return auth()
+            ->user()
             ->notifications()
             ->where('type', 'contact-notification')
-            ->when($this->show === 'unread', fn($q) => $q->unread())
-            ->when($this->show === 'read', fn($q) => $q->read())
+            ->when($this->show === 'unread', fn ($q) => $q->unread())
+            ->when($this->show === 'read', fn ($q) => $q->read())
             ->latest()
             ->paginate(12);
     }
@@ -66,16 +73,23 @@ new class extends Component {
     {
         $this->resetPage();
     }
+
+    private function translate(string $message, array $params = []): string
+    {
+        return CraftCms\Cms\t($message, $params, 'site');
+    }
 };
 ?>
 
 <div class="space-y-4">
     <flux:radio.group
-        wire:model.live="show" label="{{ t('Select notifications', category: 'site') }}"
-        variant="segmented">
-        <flux:radio icon="inbox" value="all" label="{{ t('All', category: 'site') }}" />
-        <flux:radio icon="envelope" value="unread" label="{{ t('Unread', category: 'site') }}" />
-        <flux:radio icon="envelope-open" value="read" label="{{ t('Read', category: 'site') }}" />
+        wire:model.live="show"
+        label="{{ $t('Select notifications') }}"
+        variant="segmented"
+    >
+        <flux:radio icon="inbox" value="all" label="{{ $t('All') }}" />
+        <flux:radio icon="envelope" value="unread" label="{{ $t('Unread') }}" />
+        <flux:radio icon="envelope-open" value="read" label="{{ $t('Read') }}" />
     </flux:radio.group>
 
     @forelse ($this->notifications as $notification)
@@ -84,12 +98,13 @@ new class extends Component {
             class="flex justify-between gap-4"
         >
             <div>
-                {{ t('Date:', category: 'site') }} {{ $notification->created_at->isoFormat('lll') }}
+                {{ $t('Date:') }} {{ $notification->created_at->isoFormat('lll') }}
                 <br />
-                {{ t('Name:', category: 'site') }} {{ $notification->data['name'] }}
+                {{ $t('Name:') }} {{ $notification->data['name'] }}
                 <br />
-                {{ t('Email:', category: 'site') }} {{ $notification->data['email'] }}
-                <br /><br>
+                {{ $t('Email:') }} {{ $notification->data['email'] }}
+                <br />
+                <br />
                 <x-nl2br :text="$notification->data['message']" />
             </div>
 
@@ -102,7 +117,7 @@ new class extends Component {
                         icon="envelope"
                         size="xs"
                     >
-                        {{ t('Mark as unread', category: 'site') }}
+                        {{ $t('Mark as unread') }}
                     </flux:button>
                 @else
                     <flux:button
@@ -112,7 +127,7 @@ new class extends Component {
                         icon="envelope-open"
                         size="xs"
                     >
-                        {{ t('Mark as read', category: 'site') }}
+                        {{ $t('Mark as read') }}
                     </flux:button>
                 @endif
 
@@ -122,14 +137,14 @@ new class extends Component {
                     color="red"
                     icon="trash"
                     size="xs"
-                    wire:confirm="{{ t('Are you sure you want to delete this notification?', category: 'site') }}"
+                    wire:confirm="{{ $t('Are you sure you want to delete this notification?') }}"
                 >
-                    {{ t('Delete', category: 'site') }}
+                    {{ $t('Delete') }}
                 </flux:button>
             </div>
         </flux:card>
     @empty
-        <p>{{ t('No notifications found.', category: 'site') }}</p>
+        <p>{{ $t('No notifications found.') }}</p>
     @endforelse
 
     {{ $this->notifications->links() }}
